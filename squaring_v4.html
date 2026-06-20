@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6² = 9 × 2²</title>
+<style>
+*{box-sizing:border-box}
+body{
+  background:#eef2f7;
+  font-family:'Segoe UI',Roboto,'Noto Sans',sans-serif;
+  margin:0;padding:20px;color:#0a1c2f;
+  font-size:1.5rem;  /* Add this – 1.2rem = 20% bigger than default */
+}
+.main-card{
+  max-width:1200px;margin:auto;background:white;
+  border-radius:2rem;padding:1.5rem;
+  box-shadow:0 12px 28px rgba(0,0,0,.08);
+}
+.diagram-area{
+  text-align:center;
+  margin-bottom:.5rem;
+  padding:.5rem .5rem .2rem;
+  border:1px solid #e8edf3;
+  border-radius:1rem;
+}
+.diagram-title{
+  font-size:1.35rem;font-weight:700;margin-bottom:.2rem;
+}
+svg{
+  width:100%;max-width:760px;height:auto;display:block;margin:auto;
+}
+.double-panel{
+  display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:.3rem;
+}
+.lang-box{
+  flex:1;min-width:280px;border:1px solid #e2eaf1;
+  border-radius:1rem;overflow:hidden;
+}
+.lang-header{
+  background:#f8fafc;padding:.75rem 1rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.lang-badge{
+  background:#e9eef4;padding:.25rem .8rem;border-radius:20px;
+}
+select{padding:.35rem .8rem}
+.proof-content{padding:1rem;min-height:220px}
+</style>
+</head>
+<body>
+<div class="main-card">
+
+<div class="diagram-area">
+
+<svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="480" fill="#f8f9fa"/>
+
+<text x="450" y="50" text-anchor="middle" font-size="30" font-weight="bold" fill="#1a365d">6² = 9 × 2²</text>
+
+<rect x="70" y="130" width="120" height="120" fill="#4299e1" stroke="#2b6cb0" stroke-width="6"/>
+<line x1="130" y1="130" x2="130" y2="250" stroke="white" stroke-width="3"/>
+<line x1="70" y1="190" x2="190" y2="190" stroke="white" stroke-width="3"/>
+<text x="130" y="285" text-anchor="middle" font-size="30" font-weight="bold" fill="#2b6cb0">2² = 4</text>
+
+<text x="290" y="190" text-anchor="middle" font-size="60" font-weight="bold">×</text>
+<text x="290" y="245" text-anchor="middle" font-size="48" font-weight="bold" fill="#e53e3e">9</text>
+
+<g>
+<rect x="235" y="275" width="28" height="28" fill="#4299e1"/>
+<rect x="271" y="275" width="28" height="28" fill="#4299e1"/>
+<rect x="307" y="275" width="28" height="28" fill="#4299e1"/>
+<rect x="235" y="311" width="28" height="28" fill="#4299e1"/>
+<rect x="271" y="311" width="28" height="28" fill="#4299e1"/>
+<rect x="307" y="311" width="28" height="28" fill="#4299e1"/>
+<rect x="235" y="347" width="28" height="28" fill="#4299e1"/>
+<rect x="271" y="347" width="28" height="28" fill="#4299e1"/>
+<rect x="307" y="347" width="28" height="28" fill="#4299e1"/>
+</g>
+
+<rect x="420" y="100" width="360" height="360" fill="#ed8936" stroke="#c05621" stroke-width="8"/>
+
+<line x1="480" y1="100" x2="480" y2="460" stroke="white" stroke-width="2"/>
+<line x1="540" y1="100" x2="540" y2="460" stroke="white" stroke-width="2"/>
+<line x1="600" y1="100" x2="600" y2="460" stroke="white" stroke-width="2"/>
+<line x1="660" y1="100" x2="660" y2="460" stroke="white" stroke-width="2"/>
+<line x1="720" y1="100" x2="720" y2="460" stroke="white" stroke-width="2"/>
+
+<line x1="420" y1="160" x2="780" y2="160" stroke="white" stroke-width="2"/>
+<line x1="420" y1="220" x2="780" y2="220" stroke="white" stroke-width="2"/>
+<line x1="420" y1="280" x2="780" y2="280" stroke="white" stroke-width="2"/>
+<line x1="420" y1="340" x2="780" y2="340" stroke="white" stroke-width="2"/>
+<line x1="420" y1="400" x2="780" y2="400" stroke="white" stroke-width="2"/>
+
+<line x1="540" y1="100" x2="540" y2="460" stroke="#7b341e" stroke-width="5"/>
+<line x1="660" y1="100" x2="660" y2="460" stroke="#7b341e" stroke-width="5"/>
+<line x1="420" y1="220" x2="780" y2="220" stroke="#7b341e" stroke-width="5"/>
+<line x1="420" y1="340" x2="780" y2="340" stroke="#7b341e" stroke-width="5"/>
+
+<text x="600" y="445" text-anchor="middle" font-size="34" font-weight="bold" fill="#c05621">6² = 36</text>
+<text x="600" y="480" text-anchor="middle" font-size="30" font-weight="bold">36 = 9 × 4</text>
+</svg>
+</div>
+
+<div class="double-panel">
+<div class="lang-box">
+<div class="lang-header"><span class="lang-badge">📖 LEFT LANGUAGE</span><select id="langLeft"></select></div>
+<div class="proof-content" id="textLeft"></div>
+</div>
+<div class="lang-box">
+<div class="lang-header"><span class="lang-badge">📘 RIGHT LANGUAGE</span><select id="langRight"></select></div>
+<div class="proof-content" id="textRight"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+ const translations = {
+    "Afrikaans": "Ses kwadraat is nege keer so groot as twee kwadraat.",
+    "Arabic (العربية)": "مربع ستة يساوي تسعة أضعاف مربع اثنين.",
+    "English": "Six squared is nine times as big as two squared.",
+    "Français": "Six au carré est neuf fois plus grand que deux au carré.",
+    "IsiNdebele": "Isithandathu esisikwere sikhulu kasithoba kunesibini esisikwere.",
+    "IsiXhosa": "Isikwere sesithandathu siphindaphindwe kasithoba kwisikwere sesibini.",
+    "IsiZulu": "Isikwele sesithupha sikhulu ngokuphindwe izikhathi ezingu-9 kunesikwele sesibili.",
+    "Kiswahili": "Sita mraba ni mara tisa ya mraba wa pili.",
+    "Português": "Seis ao quadrado é nove vezes maior que dois ao quadrado.",
+    "Sepedi": "Sekwere sa tshela e feta sekwere sa pedi ga senyane.",
+    "Sesotho": "Sekwere sa tse tšeletseng se feta sekwere sa tse peli ka makhetlo a robong.",
+    "Setswana": "Sekwere sa borataro se feta sekwere sa bobedi ka makgetlo a le robongwe.",
+    "Siswati": "Sikwele sesitfupha sikhulu ngalokuphindvwe ka-9 kunesikwele lesibili.",
+    "Tshivenḓa": "Tshikwea ya ṱaheli i khulwane nga mara a ṱaheli a vhili tshikwea.",
+    "Xitsonga": "Kwere ya tsevu yi ringana na makume ya 9 ya kwere ya mbirhi."
+  };
+
+const left=document.getElementById('langLeft');
+const right=document.getElementById('langRight');
+
+Object.keys(translations).sort().forEach(lang=>{
+ left.add(new Option(lang,lang));
+ right.add(new Option(lang,lang));
+});
+
+function update(){
+ document.getElementById('textLeft').innerHTML='<strong>'+left.value+':</strong><br>'+translations[left.value];
+ document.getElementById('textRight').innerHTML='<strong>'+right.value+':</strong><br>'+translations[right.value];
+}
+left.onchange=update;
+right.onchange=update;
+left.value='IsiXhosa';
+right.value='IsiZulu';
+update();
+</script>
+</body>
+</html>
